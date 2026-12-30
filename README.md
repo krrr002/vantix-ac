@@ -4,7 +4,7 @@
 
 A free anticheat for FiveM servers, specialized in anti-spoof and with a full admin menu. It has lots of rules to find cheaters and works on its own, without ESX, QBCore or any other framework.
 
-https://github.com/user-attachments/assets/8a23348a-1311-4b03-a9df-251d5ba93139
+https://github.com/user-attachments/assets/ed77ce27-804e-4867-b045-6a98fef17ce6
 
 [Watch it in full quality on YouTube](https://www.youtube.com/watch?v=D6vYbCz3rcI)
 
