@@ -1,0 +1,46 @@
+Vantix AC License, version 1.0
+
+Copyright (c) 2026 the Vantix AC authors. All rights reserved.
+
+"Vantix AC" and the Vantix AC logo are the name and identity of this project.
+
+Permission is granted, free of charge, to any person obtaining a copy of this
+software and its documentation (the "Software"), to:
+
+  1. Use the Software on any number of FiveM servers you own or operate.
+  2. Modify the Software for use on those servers.
+  3. Share unmodified copies of the Software, or links to its official
+     repository.
+  4. Publish your modifications, provided all the conditions below are met.
+
+Conditions:
+
+  a. Attribution. Every copy and every modified version must keep this license
+     file, the copyright notice above, and the "Vantix AC" name and credits
+     shown in the in-game panel, the console and the documentation.
+
+  b. No rebranding. You may not rename the Software, remove or replace its
+     name, logo or credits, or present it or a modified version of it as a
+     different product or as your own work.
+
+  c. Modified versions must say so. A published modified version must state
+     clearly that it is an unofficial modification of Vantix AC and link to the
+     official repository.
+
+  d. No sale. You may not sell, rent or sublicense the Software or a modified
+     version of it, or put it behind a paywall, alone or as part of a bundle.
+     Running it on a monetised server is allowed.
+
+  e. No circumvention. You may not remove or disable the checks the Software
+     uses to verify its own name and integrity in order to do anything that
+     conditions (a) to (d) forbid.
+
+Any use outside these terms ends the permissions granted here.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
