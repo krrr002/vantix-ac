@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/ed77ce27-804e-4867-b045-6a98fef17ce6
 
 [Míralo a máxima calidad en YouTube](https://www.youtube.com/watch?v=D6vYbCz3rcI)
 
-> **Estado: 0.1.0, en desarrollo.**
+> **Estado: 0.1.1, en desarrollo.**
 
 ![El panel de Vantix AC](docs/panel.jpg)
 
@@ -30,9 +30,10 @@ https://github.com/user-attachments/assets/ed77ce27-804e-4867-b045-6a98fef17ce6
 - **Servicio**: el panel solo funciona estando de servicio. Fuera de servicio no enseña nada ni llegan avisos de detecciones, y al salir se apagan el ESP, la cámara libre, el espectador y el tag.
 - **Tag de Staff**: quien está de servicio puede llevar STAFF en rojo sobre la cabeza, desde Visual o con `/tag`. Se quita solo al activar el noclip o hacerse invisible.
 - **Anti-spoofing**: baneo por identificadores, tokens de hardware y marcador persistente; detección de cuentas alternativas por hardware compartido y de cambios de hardware entre sesiones; antigüedad de la cuenta de Discord. Además guarda una huella del equipo que un spoofer no cambia (tarjeta gráfica, fuentes instaladas, zona horaria) y avisa cuando una cuenta recién creada llega desde un equipo igual al de un baneado. Es un indicio para el staff, nunca un baneo.
-- **Eventos trampa por framework**: los eventos de ESX, QBCore y vRP que los generadores de dinero disparan a ciegas son trampas en los servidores que no usan ese framework ni ese script. Quien los dispara es baneado.
+- **Eventos trampa por framework**: los eventos de ESX, QBCore y vRP que los generadores de dinero disparan a ciegas son trampas en los servidores que no usan ese framework ni ese script. Quien los dispara es expulsado, y baneado si se repite en una semana.
 - **Blindaje del servidor**: comprueba los ajustes de FXServer que cierran familias enteras de trampas y te dice qué línea falta en `server.cfg`.
-- **Riesgo acumulado**: cada detección suma puntos que decaen con el tiempo. Al pasar los umbrales el jugador entra en observación, es expulsado o baneado.
+- **Riesgo acumulado**: cada detección suma puntos que decaen con el tiempo. Al pasar los umbrales el jugador entra en observación, es expulsado o baneado. Solo la evasión de baneo banea con una única detección: las entidades y explosiones en lista negra y los eventos trampa expulsan la primera vez y banean si se repite en una semana.
+- **El lag no es una trampa**: mientras el ping de un jugador es alto, y unos segundos después, las detecciones de velocidad, vuelo y teletransporte piden el doble de muestras y suman la mitad de riesgo. Nunca se apagan, porque el lag también se puede fingir.
 - **Lee tus scripts**: al arrancar, y cada vez que se inicia un recurso nuevo, lee los scripts del servidor para saber qué hace a propósito. Si tu menú de administración tiene noclip, un trabajo usa un arma de la lista negra o un script registra de verdad un evento trampa, lo tiene en cuenta en vez de tratarlo como un cheat.
 - **Staff protegido**: quien tiene rol en el panel o el rol de staff de tu Discord no es detectado por noclip, invisibilidad, invencibilidad ni cámara. Si salta algo más grave se avisa en Discord con una captura como prueba, pero nunca se le sanciona de forma automática.
 - **Roles fijos**: Dev, Head Admin, Admin, Moderador y Ayudante. Solo Dev y el dueño ven Reglas, Discord y Ajustes. Head Admin puede añadir al equipo a gente de rango inferior al suyo. Nadie puede actuar sobre alguien de su mismo rango o superior.
@@ -215,6 +216,8 @@ Hay trampas que no hace falta detectar porque FXServer puede impedirlas. `vantix
 | `set sv_enableNetworkedSounds false` | Sonidos a todo el servidor |
 | `set sv_enableNetworkedScriptEntityStates false` | Cambios remotos de estado sobre entidades ajenas |
 | `set sv_enableNetworkedPhoneExplosions false` | Explosiones por teléfono |
+| `set sv_endpointPrivacy true` | Que la IP de los jugadores salga en la información pública del servidor |
+| `sv_enforceGameBuild <build>` | Fallos de versiones antiguas del juego. Solo se lee al arrancar; puede dejar fuera mapas o vehículos hechos para otra versión |
 | `set sv_entityLockdown relaxed` | Que los clientes creen entidades: lo único que corta de raíz los spawners. **Rompe los scripts que crean vehículos u objetos desde el cliente**; pruébalo antes |
 | `set sv_pureLevel 1` | Archivos del juego modificados. También deja fuera packs gráficos y de sonido |
 

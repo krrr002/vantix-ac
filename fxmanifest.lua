@@ -5,7 +5,7 @@ lua54 'yes'
 name 'vantix-ac'
 description 'Vantix AC - anticheat for FiveM'
 author 'Vantix AC'
-version '0.1.0'
+version '0.1.1'
 
 shared_scripts {
     'shared/brand.lua',

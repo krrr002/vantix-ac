@@ -355,6 +355,8 @@ const en = {
   "Deja entrar con Script Hook, la forma más simple de cargar un menú de trampas.": "Lets people join with Script Hook, the simplest way to load a cheat menu.",
   "Impide que un jugador tome el control de vehículos y entidades de otros para robarlos, lanzarlos o borrarlos.": "Stops a player from taking control of other people's vehicles and entities to steal, launch or delete them.",
   "Impide que un cheat haga sonar ruidos a todo el servidor.": "Stops a cheat from playing sounds to the whole server.",
+  "Oculta la IP de los jugadores en la información pública del servidor.": "Hides player IP addresses from the server's public information.",
+  "Fija la versión del juego para todos: los fallos de versiones antiguas dejan de servir. Solo se lee al arrancar y puede dejar fuera mapas o vehículos hechos para otra versión.": "Pins the game build for everyone: exploits of older builds stop working. It is only read at startup and can leave out maps or vehicles made for another build.",
   "Bloquea los cambios remotos de estado sobre entidades de otros jugadores.": "Blocks remote state changes on other players' entities.",
   "Las explosiones por teléfono solo las usan los menús de trampas.": "Phone explosions are only used by cheat menus.",
   "Impide que los clientes creen entidades: es lo único que corta de raíz los spawners. Rompe los scripts que crean vehículos u objetos desde el cliente, así que pruébalo antes.": "Stops clients from creating entities: the only thing that kills spawners at the root. It breaks scripts that create vehicles or objects on the client, so test it first.",

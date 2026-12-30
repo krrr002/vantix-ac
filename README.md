@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/ed77ce27-804e-4867-b045-6a98fef17ce6
 
 [Watch it in full quality on YouTube](https://www.youtube.com/watch?v=D6vYbCz3rcI)
 
-> **Status: 0.1.0, in development.**
+> **Status: 0.1.1, in development.**
 
 ![The Vantix AC panel](docs/panel.jpg)
 
@@ -30,9 +30,10 @@ https://github.com/user-attachments/assets/ed77ce27-804e-4867-b045-6a98fef17ce6
 - **Duty**: the panel only works while on duty. Off duty it shows nothing and no detection alerts arrive, and going off duty turns off the ESP, the free camera, spectating and the tag.
 - **Staff tag**: anyone on duty can wear STAFF in red over their head, from Visual or with `/tag`. It comes off by itself when they turn on noclip or go invisible.
 - **Anti-spoofing**: bans by identifiers, hardware tokens and a persistent marker; detection of alternate accounts through shared hardware and of hardware that changes between sessions; Discord account age. It also keeps a fingerprint of the machine that a spoofer does not change (graphics card, installed fonts, time zone) and warns when a brand-new account arrives from a machine that matches a banned one. That is a hint for staff, never a ban.
-- **Trap events per framework**: the ESX, QBCore and vRP events that money generators fire blindly are traps on servers that do not use that framework or that script. Whoever fires them is banned.
+- **Trap events per framework**: the ESX, QBCore and vRP events that money generators fire blindly are traps on servers that do not use that framework or that script. Whoever fires them is kicked, and banned if it happens again within a week.
 - **Server hardening**: it checks the FXServer settings that shut down whole families of cheats and tells you which line is missing from `server.cfg`.
-- **Accumulated risk**: every detection adds points that decay over time. Past the thresholds the player goes under observation, is kicked or is banned.
+- **Accumulated risk**: every detection adds points that decay over time. Past the thresholds the player goes under observation, is kicked or is banned. Only ban evasion bans on a single detection: blacklisted entities and explosions and trap events kick the first time and ban if it happens again within a week.
+- **Lag is not a cheat**: while a player's ping is high, and for a few seconds after, speed, flying and teleport detections need twice the samples and add half the risk. They are never switched off, because lag can be faked.
 - **It reads your scripts**: on start, and every time a new resource starts, it reads the server's scripts to learn what your server does on purpose. If your admin menu has noclip, a job uses a blacklisted weapon or a script really registers a trap event, it takes that into account instead of treating it as a cheat.
 - **Protected staff**: anyone with a role in the panel or with your Discord's staff role is not detected for noclip, invisibility, invincibility or camera. If something more serious goes off, Discord is notified with a screenshot as evidence, but they are never punished automatically.
 - **Fixed roles**: Dev, Head Admin, Admin, Moderator and Helper. Only Dev and the owner see Rules, Discord and Settings. Head Admin can add people of a lower rank to the team. Nobody can act on someone of their own rank or higher.
@@ -215,6 +216,8 @@ Some cheats do not need detecting because FXServer can stop them outright. `vant
 | `set sv_enableNetworkedSounds false` | Sounds played to the whole server |
 | `set sv_enableNetworkedScriptEntityStates false` | Remote state changes on other players' entities |
 | `set sv_enableNetworkedPhoneExplosions false` | Phone explosions |
+| `set sv_endpointPrivacy true` | Player IP addresses showing in the server's public information |
+| `sv_enforceGameBuild <build>` | Exploits of older game builds. Only read at startup; it can leave out maps or vehicles made for another build |
 | `set sv_entityLockdown relaxed` | Clients creating entities: the only thing that cuts spawners off at the root. **It breaks scripts that create vehicles or objects from the client**; test it first |
 | `set sv_pureLevel 1` | Modified game files. It also keeps out graphics and sound packs |
 

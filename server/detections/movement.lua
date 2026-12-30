@@ -1,5 +1,6 @@
 local Players = Vantix.Players
 local Detect = Vantix.Detect
+local Settings = Vantix.Settings
 
 local function reset(s, ped, pos, bucket, now, grace)
     s.move = { ped = ped, pos = pos, bucket = bucket, t = now, fast = 0, vfast = 0, god = 0, rise = 0 }
@@ -72,6 +73,17 @@ local function camera(s, m, pos, bucket)
     end
 end
 
+-- A connection that stalls and then catches up looks like speed or a teleport for a moment.
+-- Lag can be faked too, so it clears nobody: it asks for more proof and counts for less.
+local function lagging(s, now)
+    local lag = Settings.get('general').lag
+    local ping = GetPlayerPing(s.src)
+    if ping >= lag.ping then
+        s.lagUntil, s.lagPing = now + lag.seconds * 1000, ping
+    end
+    if (s.lagUntil or 0) > now then return s.lagPing end
+end
+
 local function check(s, now)
     local src = s.src
     local ped = GetPlayerPed(src)
@@ -97,6 +109,8 @@ local function check(s, now)
     local dz = pos.z - m.pos.z
 
     if now > s.graceUntil then
+        local ping = lagging(s, now)
+        local need, weight = ping and 2 or 1, ping and 0.5 or 1
         local tp = Detect.rule('teleport')
         local foot = Detect.rule('speed_foot')
         local car = Detect.rule('speed_vehicle')
@@ -110,7 +124,8 @@ local function check(s, now)
                 from = { math.floor(m.pos.x), math.floor(m.pos.y), math.floor(m.pos.z) },
                 to = { math.floor(pos.x), math.floor(pos.y), math.floor(pos.z) },
                 player = landed and landed.name or nil,
-            })
+                ping = ping,
+            }, weight)
             s.graceUntil = now + 3000
             m.rise = 0
         elseif veh == 0 then
@@ -118,9 +133,9 @@ local function check(s, now)
             local fly = Detect.rule('fly')
             if dz / dt > fly.rise then
                 m.rise = m.rise + 1
-                if m.rise >= fly.samples then
+                if m.rise >= fly.samples * need then
                     m.rise = 0
-                    Detect.flag(src, 'fly', { rise = math.floor(dz / dt * 10) / 10 })
+                    Detect.flag(src, 'fly', { rise = math.floor(dz / dt * 10) / 10, ping = ping }, weight)
                 end
             else
                 m.rise = 0
@@ -129,9 +144,9 @@ local function check(s, now)
             -- Falling and parachuting are fast but always lose height.
             if speed > foot.max and dz > -2.0 then
                 m.fast = m.fast + 1
-                if m.fast >= foot.samples then
+                if m.fast >= foot.samples * need then
                     m.fast = 0
-                    Detect.flag(src, 'speed_foot', { speed = math.floor(speed * 3.6) })
+                    Detect.flag(src, 'speed_foot', { speed = math.floor(speed * 3.6), ping = ping }, weight)
                 end
             else
                 m.fast = 0
@@ -140,9 +155,9 @@ local function check(s, now)
         else
             if speed > car.max then
                 m.vfast = m.vfast + 1
-                if m.vfast >= car.samples then
+                if m.vfast >= car.samples * need then
                     m.vfast = 0
-                    Detect.flag(src, 'speed_vehicle', { speed = math.floor(speed * 3.6), model = GetEntityModel(veh) })
+                    Detect.flag(src, 'speed_vehicle', { speed = math.floor(speed * 3.6), model = GetEntityModel(veh), ping = ping }, weight)
                 end
             else
                 m.vfast = 0

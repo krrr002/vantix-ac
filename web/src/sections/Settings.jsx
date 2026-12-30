@@ -304,6 +304,8 @@ const HARDEN = {
   sv_enableNetworkedSounds: 'Impide que un cheat haga sonar ruidos a todo el servidor.',
   sv_enableNetworkedScriptEntityStates: 'Bloquea los cambios remotos de estado sobre entidades de otros jugadores.',
   sv_enableNetworkedPhoneExplosions: 'Las explosiones por teléfono solo las usan los menús de trampas.',
+  sv_endpointPrivacy: 'Oculta la IP de los jugadores en la información pública del servidor.',
+  sv_enforceGameBuild: 'Fija la versión del juego para todos: los fallos de versiones antiguas dejan de servir. Solo se lee al arrancar y puede dejar fuera mapas o vehículos hechos para otra versión.',
   sv_entityLockdown: 'Impide que los clientes creen entidades: es lo único que corta de raíz los spawners. Rompe los scripts que crean vehículos u objetos desde el cliente, así que pruébalo antes.',
   sv_pureLevel: 'Rechaza a quien tenga archivos del juego modificados. También deja fuera packs gráficos y de sonido.',
 };

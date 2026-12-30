@@ -24,7 +24,7 @@ const labels = {
 };
 
 export const boot = {
-  brand: { name: 'Vantix AC', resource: 'vantix-ac', version: '0.1.0' },
+  brand: { name: 'Vantix AC', resource: 'vantix-ac', version: '0.1.1' },
   lang: 'es',
   me: { src: 1, name: 'Alex', role: 'owner', roleName: 'Dev', rank: 1000, perms, duty: true },
   labels,
@@ -126,7 +126,7 @@ const myTickets = [
 
 export const ticketData = {
   lang: 'es',
-  brand: { name: 'Vantix AC', resource: 'vantix-ac', version: '0.1.0' },
+  brand: { name: 'Vantix AC', resource: 'vantix-ac', version: '0.1.1' },
   categories: ['player', 'bug', 'help', 'other'],
   players: players.map((p, i) => ({ src: p.src, name: p.name, near: i < 3 })),
   mine: myTickets,
@@ -272,6 +272,8 @@ const handlers = {
       { id: 'sv_enableNetworkedSounds', level: 'good', value: 'true', ok: false, fix: 'set sv_enableNetworkedSounds false' },
       { id: 'sv_enableNetworkedScriptEntityStates', level: 'good', value: 'true', ok: false, fix: 'set sv_enableNetworkedScriptEntityStates false' },
       { id: 'sv_enableNetworkedPhoneExplosions', level: 'good', value: 'false', ok: true, fix: 'set sv_enableNetworkedPhoneExplosions false' },
+      { id: 'sv_endpointPrivacy', level: 'good', value: 'true', ok: true, fix: 'set sv_endpointPrivacy true' },
+      { id: 'sv_enforceGameBuild', level: 'careful', value: '', ok: false, fix: 'sv_enforceGameBuild <build>' },
       { id: 'sv_entityLockdown', level: 'careful', value: 'inactive', ok: false, fix: 'set sv_entityLockdown relaxed' },
       { id: 'sv_pureLevel', level: 'careful', value: '0', ok: false, fix: 'set sv_pureLevel 1' },
     ],

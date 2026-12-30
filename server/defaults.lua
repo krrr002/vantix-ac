@@ -21,12 +21,14 @@ Vantix.Defaults.general = {
         vpn = false,
     },
     heartbeat = { interval = 10, timeout = 45, loadTimeout = 120 },
+    -- From this ping on, and for a few seconds after, movement detections need twice the samples and add half the risk.
+    lag = { ping = 250, seconds = 5 },
     -- Discord role that marks someone as staff. The bot token lives in the vantix_discord_bot convar.
     staff = { guild = '', role = '', roleName = '', panelRole = '' },
 }
 
 Vantix.Defaults.rules = {
-    entity_blacklist = rule('critical', 'ban', 80, { group = 'entities' }),
+    entity_blacklist = rule('critical', 'kick', 80, { group = 'entities', again = 7 }),
     entity_attach = rule('high', 'log', 45, { group = 'entities' }),
     vehicle_plate = rule('high', 'log', 50, { group = 'entities' }),
     ped_model = rule('medium', 'log', 30, { group = 'entities' }),
@@ -35,7 +37,7 @@ Vantix.Defaults.rules = {
         limits = { vehicle = { 8, 10 }, ped = { 10, 10 }, object = { 30, 10 } },
     }),
 
-    explosion_blacklist = rule('critical', 'ban', 80, { group = 'explosions' }),
+    explosion_blacklist = rule('critical', 'kick', 80, { group = 'explosions', again = 7 }),
     explosion_spam = rule('high', 'kick', 60, { group = 'explosions', limit = 6, seconds = 10 }),
     explosion_tamper = rule('medium', 'log', 30, { group = 'explosions', maxScale = 1.0 }),
     explosion_remote = rule('high', 'log', 45, { group = 'explosions', max = 500.0 }),
@@ -71,7 +73,7 @@ Vantix.Defaults.rules = {
     statebag_tamper = rule('high', 'kick', 60, { group = 'events' }),
     statebag_spam = rule('medium', 'log', 30, { group = 'events', limit = 200, seconds = 5 }),
     statebag_size = rule('high', 'log', 45, { group = 'events', key = 128, value = 32768 }),
-    trap_event = rule('critical', 'ban', 100, { group = 'events' }),
+    trap_event = rule('critical', 'kick', 100, { group = 'events', again = 7 }),
     event_spam = rule('high', 'kick', 50, { group = 'events' }),
 
     heartbeat_lost = rule('high', 'kick', 50, { group = 'integrity' }),

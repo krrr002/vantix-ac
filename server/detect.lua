@@ -95,6 +95,20 @@ end
 
 local GRAVE = { high = true, critical = true }
 
+-- Rules with "again" kick the first time. Caught by any of them within that many days, it is a ban.
+local function struck(s, rule)
+    local profile = Players.profile(s.key)
+    local last = profile and profile.strike
+    return last and os.time() - last.t < rule.again * 86400 or false
+end
+
+local function strike(s, det)
+    local profile = Players.profile(s.key)
+    if not profile then return end
+    profile.strike = { t = os.time(), det = det.id }
+    Players.saveProfile(s.key, profile)
+end
+
 -- A kick or a ban waits a moment for a screenshot of what the player was doing.
 -- Leaving in the meantime does not save anyone from the ban.
 local function sentence(s, action, det, rule)
@@ -155,7 +169,8 @@ end
 local SOFT = { movement = true, visibility = true, health = true, camera = true }
 
 -- Returns true when the caller should block whatever triggered the detection.
-function Detect.flag(src, ruleId, details)
+-- weight scales the risk this one adds: below 1 when the proof is weaker than usual.
+function Detect.flag(src, ruleId, details, weight)
     local rule = Detect.rule(ruleId)
     local s = Players.get(src)
     if not rule or not rule.on or not s or s.dropped then return false end
@@ -184,14 +199,21 @@ function Detect.flag(src, ruleId, details)
         if action == 'kick' or action == 'ban' then action = 'log' end
     end
 
+    local first = action == 'kick' and rule.again ~= nil
+    if first and struck(s, rule) then
+        action, first = 'ban', false
+        details.repeated = true
+    end
+
     if staff then
         local det = Detect.record(s, ruleId, details, action)
         Vantix.Screens.evidence(s, det)
         return false
     end
 
-    Players.addRisk(s, rule.score * (script and 0.5 or 1) * (s.observed and 1.5 or 1))
+    Players.addRisk(s, rule.score * (weight or 1) * (script and 0.5 or 1) * (s.observed and 1.5 or 1))
     local det = Detect.record(s, ruleId, details, action)
+    if first then strike(s, det) end
     if not script then signal(s, ruleId, rule) end
 
     if action == 'kick' or action == 'ban' then
@@ -223,6 +245,12 @@ function Detect.falsePositive(id, actor)
     if entry then
         entry.fp = (entry.fp or 0) + 1
         learned:set(det.rule, entry)
+    end
+
+    local profile = Players.profile(det.license)
+    if profile and profile.strike and profile.strike.det == det.id then
+        profile.strike = nil
+        Players.saveProfile(det.license, profile)
     end
 
     local s = Players.get(det.src)

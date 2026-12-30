@@ -42,6 +42,15 @@ Vantix.onStart(function()
         local saved = store:get(section)
         if section == 'roles' then
             sections[section] = U.clone(defaults)
+        elseif section == 'rules' then
+            -- The panel only switches rules on and off. Everything else follows the version installed.
+            local rules = U.clone(defaults)
+            for id, rule in pairs(rules) do
+                local old = type(saved) == 'table' and saved[id]
+                if type(old) == 'table' and type(old.on) == 'boolean' then rule.on = old.on end
+            end
+            sections[section] = rules
+            store:set(section, rules)
         else
             sections[section] = U.merge(saved, defaults)
             if not saved then
